@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCNA 200-301 Master Hub | Zero-to-Hero Interactive Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Main Container -->
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fa-solid fa-network-wired logo-icon"></i>
+          <div>
+            <h2>CCNA Hub</h2>
+            <span class="badge badge-accent">200-301 Edition</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Packet Tracer Quick Launch Bar -->
+      <div class="pt-launcher-card">
+        <div class="pt-info">
+          <i class="fa-solid fa-bolt-lightning text-warning"></i>
+          <span>Packet Tracer 9.0.1</span>
+        </div>
+        <button id="btn-launch-pt" class="btn btn-primary btn-sm btn-block">
+          <i class="fa-solid fa-play"></i> Launch Packet Tracer
+        </button>
+        <div id="pt-status" class="pt-status-indicator">
+          <span class="status-dot"></span> Ready to connect
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu">
+        <div class="nav-section-label">CURRICULUM</div>
+        <a href="#roadmap" class="nav-item active"><i class="fa-solid fa-calendar-check"></i> 12-Week Roadmap</a>
+        <a href="#module1" class="nav-item"><i class="fa-solid fa-layer-group"></i> Mod 1: Fundamentals & OSI</a>
+        <a href="#subnetting" class="nav-item"><i class="fa-solid fa-calculator"></i> Subnetting Lab & Calc</a>
+        <a href="#terminal-lab" class="nav-item"><i class="fa-solid fa-terminal"></i> Cisco IOS Simulator</a>
+        <a href="#module2" class="nav-item"><i class="fa-solid fa-sitemap"></i> Mod 2: VLANs & Trunking</a>
+        <a href="#flashcards" class="nav-item"><i class="fa-solid fa-clone"></i> Exam Flashcards</a>
+        <a href="#quiz" class="nav-item"><i class="fa-solid fa-circle-question"></i> Practice Exam Quiz</a>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="theme-toggle-wrapper">
+          <span><i class="fa-solid fa-circle-half-stroke"></i> Appearance</span>
+          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Navbar -->
+      <header class="topbar">
+        <div class="topbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="topic-search" placeholder="Search any topic (e.g. OSPF, VLAN, Subnetting, MAC)...">
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-open-pdf" class="btn btn-secondary btn-sm" onclick="window.open('/CCNA_Novice_to_Pro_Study_Guide.pdf', '_blank')">
+            <i class="fa-solid fa-file-pdf text-danger"></i> Open PDF Book
+          </button>
+          <div class="progress-widget">
+            <div class="progress-label">Course Progress: <span id="progress-percent">25%</span></div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 25%;"></div></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-body">
+        
+        <!-- HERO BANNER -->
+        <section class="hero-card">
+          <div class="hero-content">
+            <span class="hero-tag">⚡ ZERO TO CISCO CERTIFIED ASSOCIATE</span>
+            <h1>Interactive CCNA Master Hub</h1>
+            <p>Master networking like a 5-year-old through visual analogies, interactive IOS terminals, video deep dives, and one-click Cisco Packet Tracer lab integration.</p>
+            <div class="hero-buttons">
+              <button class="btn btn-primary" onclick="document.getElementById('terminal-lab').scrollIntoView({behavior:'smooth'})">
+                <i class="fa-solid fa-terminal"></i> Open IOS Terminal Simulator
+              </button>
+              <button class="btn btn-outline" onclick="document.getElementById('subnetting').scrollIntoView({behavior:'smooth'})">
+                <i class="fa-solid fa-calculator"></i> Subnetting Practice Tool
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12-WEEK ROADMAP SECTION -->
+        <section id="roadmap" class="section-card">
+          <div class="section-header">
+            <div>
+              <h2><i class="fa-solid fa-calendar-days text-primary"></i> 12-Week CCNA Study Roadmap</h2>
+              <p class="section-desc">Track your progress across all 6 official Cisco 200-301 Exam Domains.</p>
+            </div>
+          </div>
+
+          <div class="roadmap-grid">
+            <!-- Week 1-2 -->
+            <div class="week-card completed">
+              <div class="week-header">
+                <span class="week-badge">Week 1–2</span>
+                <input type="checkbox" class="task-checkbox" checked>
+              </div>
+              <h4>Domain 1: Network Fundamentals (20%)</h4>
+              <p>OSI 7 Layers, TCP vs UDP, IPv4 Subnetting, Cabling & Network Components.</p>
+              <div class="week-actions">
+                <button class="btn-video-chip" onclick="openVideoModal('LANW3m7UgWs', 'OSI 7 Layers Explained - NetworkChuck')">
+                  <i class="fa-brands fa-youtube"></i> Watch OSI Video
+                </button>
+              </div>
+            </div>
+
+            <!-- Week 3-4 -->
+            <div class="week-card">
+              <div class="week-header">
+                <span class="week-badge">Week 3–4</span>
+                <input type="checkbox" class="task-checkbox">
+              </div>
+              <h4>Domain 2: Network Access (20%)</h4>
+              <p>VLANs, 802.1Q Trunks, Router-on-a-Stick, STP (Spanning Tree), EtherChannel.</p>
+              <div class="week-actions">
+                <button class="btn-video-chip" onclick="openVideoModal('3QhmKkI9Kfg', 'VLANs and Trunking - Jeremy\'s IT Lab')">
+                  <i class="fa-brands fa-youtube"></i> Watch VLAN Video
+                </button>
+              </div>
+            </div>
+
+            <!-- Week 5-6 -->
+            <div class="week-card">
+              <div class="week-header">
+                <span class="week-badge">Week 5–6</span>
+                <input type="checkbox" class="task-checkbox">
+              </div>
+              <h4>Domain 3: IP Connectivity (25%)</h4>
+              <p>Routing Tables, Static & Default Routes, OSPFv2 Single & Multi-Area.</p>
+              <div class="week-actions">
+                <button class="btn-video-chip" onclick="openVideoModal('r9bHqX3kLzU', 'OSPF Configuration & Neighbor States')">
+                  <i class="fa-brands fa-youtube"></i> Watch OSPF Video
+                </button>
+              </div>
+            </div>
+
+            <!-- Week 7-8 -->
+            <div class="week-card">
+              <div class="week-header">
+                <span class="week-badge">Week 7–8</span>
+                <input type="checkbox" class="task-checkbox">
+              </div>
+              <h4>Domain 4: IP Services (10%)</h4>
+              <p>DHCP, DNS, NTP, SNMP, Syslog, NAT & PAT (Port Address Translation), QoS.</p>
+              <div class="week-actions">
+                <button class="btn-video-chip" onclick="openVideoModal('ftb_R3VpGvg', 'NAT & PAT Explained - NetworkChuck')">
+                  <i class="fa-brands fa-youtube"></i> Watch NAT Video
+                </button>
+              </div>
+            </div>
+
+            <!-- Week 9-10 -->
+            <div class="week-card">
+              <div class="week-header">
+                <span class="week-badge">Week 9–10</span>
+                <input type="checkbox" class="task-checkbox">
+              </div>
+              <h4>Domain 5: Security Fundamentals (15%)</h4>
+              <p>Standard/Extended ACLs, Port Security, DHCP Snooping, DAI, Dynamic VPNs.</p>
+              <div class="week-actions">
+                <button class="btn-video-chip" onclick="openVideoModal('Qj4q-UfV580', 'Access Control Lists (ACLs) - Jeremy\'s IT Lab')">
+                  <i class="fa-brands fa-youtube"></i> Watch ACL Video
+                </button>
+              </div>
+            </div>
+
+            <!-- Week 11-12 -->
+            <div class="week-card">
+              <div class="week-header">
+                <span class="week-badge">Week 11–12</span>
+                <input type="checkbox" class="task-checkbox">
+              </div>
+              <h4>Domain 6: Automation & Final Review (10%)</h4>
+              <p>Cisco DNA Center, REST APIs, JSON/YAML, Ansible, CCNA Practice Exams.</p>
+              <div class="week-actions">
+                <button class="btn-video-chip" onclick="openVideoModal('GqG8x-bZ380', 'Network Automation & APIs - David Bombal')">
+                  <i class="fa-brands fa-youtube"></i> Watch API Video
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULE 1: THE ELIF5 FOUNDATIONS -->
+        <section id="module1" class="section-card">
+          <div class="section-header">
+            <div>
+              <h2><i class="fa-solid fa-shapes text-success"></i> Module 1: The "Explain Like I'm 5" Network Analogy</h2>
+              <p class="section-desc">Understand how data moves from your laptop to a server on the other side of the planet.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="openVideoModal('0_Z9T4e9mR8', 'You NEED to learn Networking! - NetworkChuck')">
+              <i class="fa-brands fa-youtube text-danger"></i> Watch Concept Video
+            </button>
+          </div>
+
+          <div class="analogy-grid">
+            <div class="analogy-card">
+              <div class="analogy-icon"><i class="fa-solid fa-building-user"></i></div>
+              <h3>The Switch (Layer 2)</h3>
+              <p><strong>The Mail Room in Your Building:</strong> Connects devices in the same room. It only looks at <strong>MAC Addresses</strong> (hardware ID stamped on network chips) to hand frames between neighbors.</p>
+            </div>
+            <div class="analogy-card">
+              <div class="analogy-icon"><i class="fa-solid fa-plane-departure"></i></div>
+              <h3>The Router (Layer 3)</h3>
+              <p><strong>The International Airport Postal Hub:</strong> Connects different cities and networks. It reads <strong>IP Addresses</strong> (postal zip codes) to forward packets across the world.</p>
+            </div>
+            <div class="analogy-card">
+              <div class="analogy-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <h3>The Firewall</h3>
+              <p><strong>The Security Bouncer:</strong> Inspects every incoming and outgoing packet. Blocks hackers, ports, and unauthorized connections.</p>
+            </div>
+          </div>
+
+          <!-- Interactive OSI Layer Explorer -->
+          <h3 style="margin-top: 25px; margin-bottom: 12px;"><i class="fa-solid fa-layer-group text-primary"></i> Interactive 7-Layer OSI Explorer</h3>
+          <p>Click any layer to see its PDU, real-world analogy, and associated protocols:</p>
+          <div class="osi-container">
+            <div class="osi-stack" id="osi-stack">
+              <div class="osi-layer active" data-layer="7">Layer 7: Application (Data)</div>
+              <div class="osi-layer" data-layer="6">Layer 6: Presentation (Data)</div>
+              <div class="osi-layer" data-layer="5">Layer 5: Session (Data)</div>
+              <div class="osi-layer" data-layer="4">Layer 4: Transport (Segments - TCP/UDP)</div>
+              <div class="osi-layer" data-layer="3">Layer 3: Network (Packets - IP Routing)</div>
+              <div class="osi-layer" data-layer="2">Layer 2: Data Link (Frames - MAC/Switches)</div>
+              <div class="osi-layer" data-layer="1">Layer 1: Physical (Bits - Cables/Signals)</div>
+            </div>
+            <div class="osi-details-panel" id="osi-details">
+              <h3 id="osi-detail-title">Layer 7: Application Layer</h3>
+              <div class="osi-detail-row">
+                <span class="detail-tag">PDU:</span> <strong id="osi-detail-pdu">Data</strong>
+              </div>
+              <div class="osi-detail-row">
+                <span class="detail-tag">Analogy:</span> <span id="osi-detail-analogy">The user writing an email in Outlook or entering a URL in Chrome.</span>
+              </div>
+              <div class="osi-detail-row">
+                <span class="detail-tag">Protocols:</span> <span id="osi-detail-protocols">HTTP, HTTPS, DNS, DHCP, SSH, Telnet, FTP</span>
+              </div>
+              <div class="osi-detail-row">
+                <span class="detail-tag">Key Function:</span> <span id="osi-detail-desc">Provides network services directly to end-user applications and manages communication interfaces.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INTERACTIVE SUBNETTING CALCULATOR & PRACTICE -->
+        <section id="subnetting" class="section-card">
+          <div class="section-header">
+            <div>
+              <h2><i class="fa-solid fa-calculator text-warning"></i> Interactive Subnetting Calculator & Cheat Sheet</h2>
+              <p class="section-desc">Type any IPv4 address and CIDR prefix to calculate network ID, broadcast IP, and usable host count instantly.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="openVideoModal('ecCuyq-Wprc', 'Subnetting Mastery - Jeremy\'s IT Lab')">
+              <i class="fa-brands fa-youtube text-danger"></i> Watch Subnetting Video
+            </button>
+          </div>
+
+          <div class="subnet-tool-grid">
+            <div class="subnet-input-box">
+              <div class="form-group">
+                <label>IPv4 Address:</label>
+                <input type="text" id="subnet-ip" class="form-control" value="192.168.1.50">
+              </div>
+              <div class="form-group">
+                <label>Subnet Mask / CIDR Prefix:</label>
+                <select id="subnet-cidr" class="form-control">
+                  <option value="24">/24 (255.255.255.0 - 254 Hosts)</option>
+                  <option value="25">/25 (255.255.255.128 - 126 Hosts)</option>
+                  <option value="26">/26 (255.255.255.192 - 62 Hosts)</option>
+                  <option value="27">/27 (255.255.255.224 - 30 Hosts)</option>
+                  <option value="28">/28 (255.255.255.240 - 14 Hosts)</option>
+                  <option value="29">/29 (255.255.255.248 - 6 Hosts)</option>
+                  <option value="30" selected>/30 (255.255.255.252 - 2 Router Hosts)</option>
+                </select>
+              </div>
+              <button id="btn-calc-subnet" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-bolt"></i> Calculate Subnet Breakdown
+              </button>
+            </div>
+
+            <div class="subnet-results-box" id="subnet-results">
+              <div class="result-row"><span>Network Address (First IP):</span> <strong id="res-net-id" class="text-primary">192.168.1.48</strong></div>
+              <div class="result-row"><span>Broadcast Address (Last IP):</span> <strong id="res-bcast" class="text-danger">192.168.1.51</strong></div>
+              <div class="result-row"><span>First Usable Host:</span> <strong id="res-first-host">192.168.1.49</strong></div>
+              <div class="result-row"><span>Last Usable Host:</span> <strong id="res-last-host">192.168.1.50</strong></div>
+              <div class="result-row"><span>Total Usable Hosts:</span> <strong id="res-usable" class="text-success">2 hosts</strong></div>
+              <div class="result-row"><span>Wildcard Mask:</span> <strong id="res-wildcard">0.0.0.3</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- INTERACTIVE CISCO IOS TERMINAL LAB SIMULATOR -->
+        <section id="terminal-lab" class="section-card">
+          <div class="section-header">
+            <div>
+              <h2><i class="fa-solid fa-terminal text-info"></i> Interactive Cisco IOS CLI Terminal Simulator</h2>
+              <p class="section-desc">Practice typing real Cisco switch commands! Try typing: <code>enable</code>, <code>configure terminal</code>, <code>vlan 10</code>, <code>show ip int brief</code>, <code>show vlan brief</code>, <code>help</code>.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btn-launch-pt-from-terminal">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in Packet Tracer
+            </button>
+          </div>
+
+          <div class="terminal-window">
+            <div class="terminal-topbar">
+              <div class="terminal-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <div class="terminal-title">SW-CORE-01 (Cisco Catalyst 2960 IOS 15.0)</div>
+              <button class="btn-clear-terminal" id="btn-clear-cli" title="Clear screen"><i class="fa-solid fa-eraser"></i> Clear</button>
+            </div>
+            <div class="terminal-body" id="cli-output">
+              <div class="terminal-line"><span class="cli-info">Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M), Version 15.0(2)SE4</span></div>
+              <div class="terminal-line"><span class="cli-info">Type 'enable' to enter Privileged EXEC mode, or 'help' for command shortcuts.</span></div>
+              <div class="terminal-line"><span class="cli-info">--------------------------------------------------------------------------------</span></div>
+            </div>
+            <div class="terminal-input-row">
+              <span id="cli-prompt" class="cli-prompt-text">Switch&gt;</span>
+              <input type="text" id="cli-input" class="cli-input-field" placeholder="Type a Cisco command..." autofocus autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+        </section>
+
+        <!-- FLASHCARDS SECTION -->
+        <section id="flashcards" class="section-card">
+          <div class="section-header">
+            <div>
+              <h2><i class="fa-solid fa-clone text-purple"></i> Interactive Exam Flashcards</h2>
+              <p class="section-desc">Click any flashcard to flip and reveal the key exam concept.</p>
+            </div>
+          </div>
+
+          <div class="flashcards-container">
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="card-inner">
+                <div class="card-front">
+                  <span class="fc-tag">Domain 1</span>
+                  <h3>What is a Default Gateway?</h3>
+                  <div class="fc-hint"><i class="fa-solid fa-rotate"></i> Click to flip</div>
+                </div>
+                <div class="card-back">
+                  <h3>Default Gateway</h3>
+                  <p>The IP address of the local router interface that host devices send traffic to when the destination IP address is outside their local subnet.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="card-inner">
+                <div class="card-front">
+                  <span class="fc-tag">Domain 2</span>
+                  <h3>What is 802.1Q Tagging?</h3>
+                  <div class="fc-hint"><i class="fa-solid fa-rotate"></i> Click to flip</div>
+                </div>
+                <div class="card-back">
+                  <h3>802.1Q Trunk Tag</h3>
+                  <p>An IEEE standard that inserts a 4-byte VLAN tag into Ethernet frames so multiple VLANs can travel across a single physical trunk link between switches.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+              <div class="card-inner">
+                <div class="card-front">
+                  <span class="fc-tag">Domain 3</span>
+                  <h3>What is OSPF Administrative Distance (AD)?</h3>
+                  <div class="fc-hint"><i class="fa-solid fa-rotate"></i> Click to flip</div>
+                </div>
+                <div class="card-back">
+                  <h3>OSPF AD = 110</h3>
+                  <p>Administrative Distance is the believability of a routing source. Connected=0, Static=1, eBGP=20, EIGRP=90, <strong>OSPF=110</strong>, RIP=120.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRACTICE EXAM QUIZ ENGINE -->
+        <section id="quiz" class="section-card">
+          <div class="section-header">
+            <div>
+              <h2><i class="fa-solid fa-circle-question text-accent"></i> CCNA Real Exam Simulator Quiz</h2>
+              <p class="section-desc">Test your real-time CCNA readiness with authentic exam questions.</p>
+            </div>
+            <div id="quiz-score-badge" class="badge badge-accent">Score: 0/3</div>
+          </div>
+
+          <div id="quiz-container">
+            <!-- Questions rendered via JS -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- VIDEO MODAL PLAYER -->
+  <div id="video-modal" class="video-modal">
+    <div class="video-modal-backdrop" onclick="closeVideoModal()"></div>
+    <div class="video-modal-content">
+      <div class="video-modal-header">
+        <h3 id="video-modal-title"><i class="fa-brands fa-youtube text-danger"></i> Video Deep-Dive</h3>
+        <button class="btn-close-modal" onclick="closeVideoModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="video-responsive-wrapper">
+        <iframe id="video-iframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

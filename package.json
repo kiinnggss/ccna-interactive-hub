@@ -1,0 +1,15 @@
+{
+  "name": "ccna-interactive-hub",
+  "version": "1.0.0",
+  "description": "Interactive study guide and Cisco Packet Tracer hub for CCNA 200-301",
+  "main": "server.cjs",
+  "scripts": {
+    "start": "node server.cjs"
+  },
+  "keywords": [
+    "ccna",
+    "study-guide",
+    "packet-tracer"
+  ],
+  "license": "ISC"
+}
