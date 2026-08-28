@@ -49,7 +49,10 @@
         <a href="#module1" class="nav-item"><i class="fa-solid fa-layer-group"></i> Mod 1: Fundamentals & OSI</a>
         <a href="#subnetting" class="nav-item"><i class="fa-solid fa-calculator"></i> Subnetting Lab & Calc</a>
         <a href="#terminal-lab" class="nav-item"><i class="fa-solid fa-terminal"></i> Cisco IOS Simulator</a>
-        <a href="#module2" class="nav-item"><i class="fa-solid fa-sitemap"></i> Mod 2: VLANs & Trunking</a>
+        <a href="#module3" class="nav-item"><i class="fa-solid fa-route"></i> Mod 3: Routing & LPM</a>
+        <a href="#module4" class="nav-item"><i class="fa-solid fa-server"></i> Mod 4: DHCP & NAT</a>
+        <a href="#module5" class="nav-item"><i class="fa-solid fa-shield-halved"></i> Mod 5: Security & ACLs</a>
+        <a href="#module6" class="nav-item"><i class="fa-solid fa-code"></i> Mod 6: Automation & APIs</a>
         <a href="#flashcards" class="nav-item"><i class="fa-solid fa-clone"></i> Exam Flashcards</a>
         <a href="#quiz" class="nav-item"><i class="fa-solid fa-circle-question"></i> Practice Exam Quiz</a>
       </nav>
@@ -74,8 +77,8 @@
           <input type="text" id="topic-search" placeholder="Search any topic (e.g. OSPF, VLAN, Subnetting, MAC)...">
         </div>
         <div class="topbar-actions">
-          <button id="btn-open-pdf" class="btn btn-secondary btn-sm" onclick="window.open('/CCNA_Novice_to_Pro_Study_Guide.pdf', '_blank')">
-            <i class="fa-solid fa-file-pdf text-danger"></i> Open PDF Book
+          <button id="btn-open-pdf" class="btn btn-secondary btn-sm" onclick="openPdfModal()">
+            <i class="fa-solid fa-book-open text-danger"></i> Read PDF Book
           </button>
           <div class="progress-widget">
             <div class="progress-label">Course Progress: <span id="progress-percent">25%</span></div>
@@ -122,7 +125,7 @@
               <h4>Domain 1: Network Fundamentals (20%)</h4>
               <p>OSI 7 Layers, TCP vs UDP, IPv4 Subnetting, Cabling & Network Components.</p>
               <div class="week-actions">
-                <button class="btn-video-chip" onclick="openVideoModal('LANW3m7UgWs', 'OSI 7 Layers Explained - NetworkChuck')">
+                <button class="btn-video-chip" onclick="openVideoModal('W8BSG8P4k84', 'OSI Model & TCP/IP Suite - Jeremy\'s IT Lab Day 3')">
                   <i class="fa-brands fa-youtube"></i> Watch OSI Video
                 </button>
               </div>
@@ -137,7 +140,7 @@
               <h4>Domain 2: Network Access (20%)</h4>
               <p>VLANs, 802.1Q Trunks, Router-on-a-Stick, STP (Spanning Tree), EtherChannel.</p>
               <div class="week-actions">
-                <button class="btn-video-chip" onclick="openVideoModal('3QhmKkI9Kfg', 'VLANs and Trunking - Jeremy\'s IT Lab')">
+                <button class="btn-video-chip" onclick="openVideoModal('a1Im6GYaSno', 'VLANs Part 1 - Jeremy\'s IT Lab Day 16')">
                   <i class="fa-brands fa-youtube"></i> Watch VLAN Video
                 </button>
               </div>
@@ -152,7 +155,7 @@
               <h4>Domain 3: IP Connectivity (25%)</h4>
               <p>Routing Tables, Static & Default Routes, OSPFv2 Single & Multi-Area.</p>
               <div class="week-actions">
-                <button class="btn-video-chip" onclick="openVideoModal('r9bHqX3kLzU', 'OSPF Configuration & Neighbor States')">
+                <button class="btn-video-chip" onclick="openVideoModal('Z25t023-R-o', 'OSPF Part 1 - Jeremy\'s IT Lab Day 26')">
                   <i class="fa-brands fa-youtube"></i> Watch OSPF Video
                 </button>
               </div>
@@ -167,7 +170,7 @@
               <h4>Domain 4: IP Services (10%)</h4>
               <p>DHCP, DNS, NTP, SNMP, Syslog, NAT & PAT (Port Address Translation), QoS.</p>
               <div class="week-actions">
-                <button class="btn-video-chip" onclick="openVideoModal('ftb_R3VpGvg', 'NAT & PAT Explained - NetworkChuck')">
+                <button class="btn-video-chip" onclick="openVideoModal('FTUV0t6JaDA', 'NAT Part 1 - Jeremy&#39;s IT Lab Day 44')">
                   <i class="fa-brands fa-youtube"></i> Watch NAT Video
                 </button>
               </div>
@@ -182,7 +185,7 @@
               <h4>Domain 5: Security Fundamentals (15%)</h4>
               <p>Standard/Extended ACLs, Port Security, DHCP Snooping, DAI, Dynamic VPNs.</p>
               <div class="week-actions">
-                <button class="btn-video-chip" onclick="openVideoModal('Qj4q-UfV580', 'Access Control Lists (ACLs) - Jeremy\'s IT Lab')">
+                <button class="btn-video-chip" onclick="openVideoModal('sJ8PXmiAkvs', 'Standard ACLs - Jeremy&#39;s IT Lab Day 34')">
                   <i class="fa-brands fa-youtube"></i> Watch ACL Video
                 </button>
               </div>
@@ -197,7 +200,7 @@
               <h4>Domain 6: Automation & Final Review (10%)</h4>
               <p>Cisco DNA Center, REST APIs, JSON/YAML, Ansible, CCNA Practice Exams.</p>
               <div class="week-actions">
-                <button class="btn-video-chip" onclick="openVideoModal('GqG8x-bZ380', 'Network Automation & APIs - David Bombal')">
+                <button class="btn-video-chip" onclick="openVideoModal('qT3J21V6S8w', 'REST APIs - Foundation of Network Automation - David Bombal')">
                   <i class="fa-brands fa-youtube"></i> Watch API Video
                 </button>
               </div>
@@ -212,7 +215,7 @@
               <h2><i class="fa-solid fa-shapes text-success"></i> Module 1: The "Explain Like I'm 5" Network Analogy</h2>
               <p class="section-desc">Understand how data moves from your laptop to a server on the other side of the planet.</p>
             </div>
-            <button class="btn btn-outline btn-sm" onclick="openVideoModal('0_Z9T4e9mR8', 'You NEED to learn Networking! - NetworkChuck')">
+            <button class="btn btn-outline btn-sm" onclick="openVideoModal('G3QZt1g4YmI', 'You NEED to Learn Networking - NetworkChuck')">
               <i class="fa-brands fa-youtube text-danger"></i> Watch Concept Video
             </button>
           </div>
@@ -273,7 +276,7 @@
               <h2><i class="fa-solid fa-calculator text-warning"></i> Interactive Subnetting Calculator & Cheat Sheet</h2>
               <p class="section-desc">Type any IPv4 address and CIDR prefix to calculate network ID, broadcast IP, and usable host count instantly.</p>
             </div>
-            <button class="btn btn-outline btn-sm" onclick="openVideoModal('ecCuyq-Wprc', 'Subnetting Mastery - Jeremy\'s IT Lab')">
+            <button class="btn btn-outline btn-sm" onclick="openVideoModal('bQ8sdpGQu8c', 'Subnetting Part 1 - Jeremy&#39;s IT Lab Day 13')">
               <i class="fa-brands fa-youtube text-danger"></i> Watch Subnetting Video
             </button>
           </div>
@@ -341,7 +344,177 @@
             </div>
             <div class="terminal-input-row">
               <span id="cli-prompt" class="cli-prompt-text">Switch&gt;</span>
-              <input type="text" id="cli-input" class="cli-input-field" placeholder="Type a Cisco command..." autofocus autocomplete="off" spellcheck="false">
+              <input type="text" id="cli-input" class="cli-input-field" placeholder="Type a Cisco command..." autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULE 3: ROUTING & LONGEST PREFIX MATCH SIMULATOR -->
+        <section id="module3" class="section-card">
+          <div class="section-header">
+            <div>
+              <h2><i class="fa-solid fa-route text-purple"></i> Module 3: Longest Prefix Match (LPM) Routing Simulator</h2>
+              <p class="section-desc">Understand how routers choose the best path in the routing table (Longest Prefix / Most Specific Match).</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="openVideoModal('Z25t023-R-o', 'OSPF Part 1 - Jeremy&#39;s IT Lab Day 26')">
+              <i class="fa-brands fa-youtube text-danger"></i> Watch Routing Video
+            </button>
+          </div>
+
+          <div class="routing-sim-grid">
+            <div class="routing-table-box">
+              <div class="box-title"><i class="fa-solid fa-table-list text-primary"></i> Active Routing Table on R1</div>
+              <div class="route-item" id="route-1">
+                <span class="route-prefix">10.0.0.0/8</span>
+                <span class="route-nh">via 192.168.1.1 (Gig0/0)</span>
+                <span class="route-metric">[AD 110 / Metric 10]</span>
+              </div>
+              <div class="route-item" id="route-2">
+                <span class="route-prefix">10.1.0.0/16</span>
+                <span class="route-nh">via 192.168.2.1 (Gig0/1)</span>
+                <span class="route-metric">[AD 110 / Metric 20]</span>
+              </div>
+              <div class="route-item" id="route-3">
+                <span class="route-prefix">10.1.5.0/24</span>
+                <span class="route-nh">via 192.168.3.1 (Gig0/2)</span>
+                <span class="route-metric">[AD 90 / Metric 5]</span>
+              </div>
+              <div class="route-item" id="route-4">
+                <span class="route-prefix">0.0.0.0/0 (Default Route)</span>
+                <span class="route-nh">via 203.0.113.1 (Serial0)</span>
+                <span class="route-metric">[AD 1 / Static Gateway]</span>
+              </div>
+            </div>
+
+            <div class="routing-tester-box">
+              <div class="form-group">
+                <label>Enter Destination IP to Route:</label>
+                <div class="input-with-btn">
+                  <input type="text" id="route-test-ip" class="form-control" value="10.1.5.45">
+                  <button id="btn-test-route" class="btn btn-primary btn-sm"><i class="fa-solid fa-paper-plane"></i> Test Route Lookup</button>
+                </div>
+              </div>
+              <div id="route-lookup-result" class="route-result-card">
+                <div class="res-title">Routing Decision:</div>
+                <div id="route-decision-text" class="res-text">Click "Test Route Lookup" to evaluate prefix matches.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULE 4: IP SERVICES & DHCP DORA SIMULATOR -->
+        <section id="module4" class="section-card">
+          <div class="section-header">
+            <div>
+              <h2><i class="fa-solid fa-server text-warning"></i> Module 4: DHCP 4-Step DORA Protocol Visualizer</h2>
+              <p class="section-desc">How a newly connected PC gets an automatic IP address from the DHCP Server.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="openVideoModal('rL2hAhFq2xo', 'DHCP - Jeremy&#39;s IT Lab Day 39')">
+              <i class="fa-brands fa-youtube text-danger"></i> Watch DHCP Video
+            </button>
+          </div>
+
+          <div class="dora-steps-container">
+            <div class="dora-step" id="dora-1">
+              <div class="dora-badge">D</div>
+              <h4>1. Discover</h4>
+              <p><strong>Client &rarr; Broadcast (255.255.255.255):</strong> "Is there a DHCP Server on this network? I need an IP address!"</p>
+            </div>
+            <div class="dora-step" id="dora-2">
+              <div class="dora-badge">O</div>
+              <h4>2. Offer</h4>
+              <p><strong>Server &rarr; Client:</strong> "Here is an IP (192.168.1.100), Subnet Mask, Gateway, and DNS Server for you to use."</p>
+            </div>
+            <div class="dora-step" id="dora-3">
+              <div class="dora-badge">R</div>
+              <h4>3. Request</h4>
+              <p><strong>Client &rarr; Server:</strong> "Thank you! I officially request to lease IP 192.168.1.100."</p>
+            </div>
+            <div class="dora-step" id="dora-4">
+              <div class="dora-badge">A</div>
+              <h4>4. Acknowledge</h4>
+              <p><strong>Server &rarr; Client (ACK):</strong> "Lease confirmed for 24 hours. You are now connected to the network!"</p>
+            </div>
+          </div>
+          <button id="btn-animate-dora" class="btn btn-outline btn-sm" style="margin-top: 14px;">
+            <i class="fa-solid fa-play"></i> Step-by-Step DORA Animation
+          </button>
+        </section>
+
+        <!-- MODULE 5: SECURITY & ACL PACKET FILTER BUILDER -->
+        <section id="module5" class="section-card">
+          <div class="section-header">
+            <div>
+              <h2><i class="fa-solid fa-shield-halved text-success"></i> Module 5: Interactive Access Control List (ACL) Tester</h2>
+              <p class="section-desc">Test packet filtering rules against Cisco Standard and Extended ACL logic (First Match Rule + Implicit Deny).</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="openVideoModal('dUttKY_CNXE', 'Extended ACLs - Jeremy&#39;s IT Lab Day 35')">
+              <i class="fa-brands fa-youtube text-danger"></i> Watch ACL Video
+            </button>
+          </div>
+
+          <div class="acl-sim-grid">
+            <div class="acl-rules-box">
+              <div class="box-title"><i class="fa-solid fa-list-check text-yellow"></i> Configured ACL 101 on Interface Gigabit0/0 Inbound</div>
+              <div class="acl-rule-row"><code>10 permit tcp 192.168.1.0 0.0.0.255 any eq 80</code> (Permit Web HTTP)</div>
+              <div class="acl-rule-row"><code>20 permit tcp 192.168.1.0 0.0.0.255 any eq 443</code> (Permit Web HTTPS)</div>
+              <div class="acl-rule-row"><code>30 deny tcp any 192.168.1.10 0.0.0.0 eq 22</code> (Block SSH to Server)</div>
+              <div class="acl-rule-row"><code>40 permit ip any any</code> (Permit other traffic)</div>
+              <div class="acl-rule-row text-danger"><code>[Implicit Deny All at end of list]</code></div>
+            </div>
+
+            <div class="acl-packet-tester">
+              <div class="form-group">
+                <label>Source IP:</label>
+                <input type="text" id="acl-src-ip" class="form-control" value="192.168.1.50">
+              </div>
+              <div class="form-group">
+                <label>Destination Port / Protocol:</label>
+                <select id="acl-dst-port" class="form-control">
+                  <option value="80">HTTP (Port 80 TCP)</option>
+                  <option value="443">HTTPS (Port 443 TCP)</option>
+                  <option value="22">SSH (Port 22 TCP)</option>
+                  <option value="23">Telnet (Port 23 TCP)</option>
+                </select>
+              </div>
+              <button id="btn-test-acl" class="btn btn-primary btn-block"><i class="fa-solid fa-filter"></i> Evaluate Packet Against ACL</button>
+              <div id="acl-eval-result" class="acl-result-banner" style="display:none;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MODULE 6: NETWORK AUTOMATION & REST API INSPECTOR -->
+        <section id="module6" class="section-card">
+          <div class="section-header">
+            <div>
+              <h2><i class="fa-solid fa-code text-primary"></i> Module 6: Cisco REST API & JSON Payload Inspector</h2>
+              <p class="section-desc">Learn how Modern Network Controllers (Cisco DNA Center, Meraki) send device inventory in structured JSON.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="openVideoModal('qT3J21V6S8w', 'Intro to REST APIs - David Bombal')">
+              <i class="fa-brands fa-youtube text-danger"></i> Watch Automation Video
+            </button>
+          </div>
+
+          <div class="api-inspector-grid">
+            <div class="api-request-box">
+              <div class="http-badge">GET /dna/intent/api/v1/network-device</div>
+              <p style="font-size:12px; margin: 8px 0; color:var(--text-secondary);">Requesting full device health and software version from Cisco DNA Controller via HTTPS.</p>
+              <button id="btn-fetch-mock-api" class="btn btn-primary btn-sm"><i class="fa-solid fa-cloud-arrow-down"></i> Send REST API Request</button>
+            </div>
+            <div class="api-response-box">
+              <div class="json-code-header">HTTP 200 OK • Content-Type: application/json</div>
+              <pre id="api-json-output" class="json-terminal">{
+  "response": [
+    {
+      "hostname": "SW-CORE-01",
+      "platformId": "C9300-48P",
+      "softwareVersion": "17.06.01",
+      "managementIpAddress": "192.168.1.2",
+      "reachabilityStatus": "Reachable",
+      "overallHealth": 98
+    }
+  ]
+}</pre>
             </div>
           </div>
         </section>
@@ -407,7 +580,7 @@
               <h2><i class="fa-solid fa-circle-question text-accent"></i> CCNA Real Exam Simulator Quiz</h2>
               <p class="section-desc">Test your real-time CCNA readiness with authentic exam questions.</p>
             </div>
-            <div id="quiz-score-badge" class="badge badge-accent">Score: 0/3</div>
+            <div id="quiz-score-badge" class="badge badge-accent">Score: 0/5</div>
           </div>
 
           <div id="quiz-container">
@@ -429,6 +602,31 @@
       </div>
       <div class="video-responsive-wrapper">
         <iframe id="video-iframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- IN-APP PDF READER MODAL -->
+  <div id="pdf-modal" class="pdf-modal">
+    <div class="pdf-modal-backdrop" onclick="closePdfModal()"></div>
+    <div class="pdf-modal-content">
+      <div class="pdf-modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <i class="fa-solid fa-book-bookmark text-primary" style="font-size:18px;"></i>
+          <div>
+            <strong style="font-size:14px;">CCNA 200-301 Zero-to-Hero Interactive Guide</strong>
+            <span class="badge badge-accent" style="margin-left:8px;">PDF Reader</span>
+          </div>
+        </div>
+        <div class="pdf-modal-actions">
+          <button class="btn btn-secondary btn-sm" onclick="window.open('/CCNA_Novice_to_Pro_Study_Guide.pdf', '_blank')">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+          </button>
+          <button class="btn-close-modal" onclick="closePdfModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="pdf-frame-wrapper">
+        <iframe id="pdf-iframe" src="" frameborder="0"></iframe>
       </div>
     </div>
   </div>

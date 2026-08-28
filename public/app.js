@@ -1,10 +1,15 @@
-// CCNA Master Hub - Interactive Frontend Engine
+// CCNA Master Hub - Interactive Frontend Engine (Full Master Edition)
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initOSIExplorer();
   initSubnetCalculator();
   initTerminalSimulator();
+  initRoutingSimulator();
+  initDORAAnimation();
+  initACLTester();
+  initAPIInspector();
+  initSearchFilter();
   initQuizEngine();
   initPacketTracerLauncher();
   initProgressTracker();
@@ -63,7 +68,6 @@ function initPacketTracerLauncher() {
   const launchTerminalBtn = document.getElementById('btn-launch-pt-from-terminal');
   const statusIndicator = document.getElementById('pt-status');
 
-  // Check initial status
   fetch('/api/status')
     .then(r => r.json())
     .then(data => {
@@ -74,22 +78,22 @@ function initPacketTracerLauncher() {
       }
     })
     .catch(() => {
-      statusIndicator.innerHTML = '<span class="status-dot"></span> Offline / Static Mode';
+      statusIndicator.innerHTML = '<span class="status-dot"></span> Static Mode';
     });
 
   const handleLaunch = () => {
-    showToast('Launching Cisco Packet Tracer...', 'info');
+    showToast('Launching Cisco Packet Tracer 9.0.1...', 'info');
     fetch('/api/launch-packet-tracer', { method: 'POST' })
       .then(res => res.json())
       .then(data => {
         if (data.success) {
-          showToast('Cisco Packet Tracer launched successfully!', 'success');
+          showToast('Cisco Packet Tracer opened successfully!', 'success');
         } else {
           showToast(data.message || 'Unable to launch Packet Tracer automatically.', 'error');
         }
       })
       .catch(err => {
-        showToast('Error connecting to local server: ' + err.message, 'error');
+        showToast('Error connecting to backend: ' + err.message, 'error');
       });
   };
 
@@ -111,6 +115,22 @@ function openVideoModal(videoId, title) {
 function closeVideoModal() {
   const modal = document.getElementById('video-modal');
   const iframe = document.getElementById('video-iframe');
+  modal.classList.remove('active');
+  iframe.src = '';
+}
+
+// In-App PDF Reader Modal
+function openPdfModal() {
+  const modal = document.getElementById('pdf-modal');
+  const iframe = document.getElementById('pdf-iframe');
+  iframe.src = '/CCNA_Novice_to_Pro_Study_Guide.pdf#toolbar=1&navpanes=1';
+  modal.classList.add('active');
+  showToast('Opened CCNA PDF Study Guide in Reader', 'info');
+}
+
+function closePdfModal() {
+  const modal = document.getElementById('pdf-modal');
+  const iframe = document.getElementById('pdf-iframe');
   modal.classList.remove('active');
   iframe.src = '';
 }
@@ -233,14 +253,150 @@ function initSubnetCalculator() {
   btn.addEventListener('click', calculate);
 }
 
-// Cisco IOS CLI Terminal Simulator
+// Module 3: Longest Prefix Match Simulator
+function initRoutingSimulator() {
+  const btn = document.getElementById('btn-test-route');
+  const input = document.getElementById('route-test-ip');
+  const resultText = document.getElementById('route-decision-text');
+
+  btn.addEventListener('click', () => {
+    const ip = input.value.trim();
+    document.querySelectorAll('.route-item').forEach(el => el.classList.remove('matched'));
+
+    if (ip.startsWith('10.1.5.')) {
+      document.getElementById('route-3').classList.add('matched');
+      resultText.innerHTML = `✅ <strong>Matched: 10.1.5.0/24</strong> via 192.168.3.1 (Gig0/2).<br><em>Why?</em> /24 is more specific (Longest Prefix Match) than /16 or /8!`;
+    } else if (ip.startsWith('10.1.')) {
+      document.getElementById('route-2').classList.add('matched');
+      resultText.innerHTML = `✅ <strong>Matched: 10.1.0.0/16</strong> via 192.168.2.1 (Gig0/1).<br><em>Why?</em> /16 is the most specific match available in the table.`;
+    } else if (ip.startsWith('10.')) {
+      document.getElementById('route-1').classList.add('matched');
+      resultText.innerHTML = `✅ <strong>Matched: 10.0.0.0/8</strong> via 192.168.1.1 (Gig0/0).`;
+    } else {
+      document.getElementById('route-4').classList.add('matched');
+      resultText.innerHTML = `✅ <strong>Matched: 0.0.0.0/0 (Default Gateway)</strong> via 203.0.113.1.<br><em>Why?</em> No specific route matched, falling back to Gateway of Last Resort.`;
+    }
+    showToast('Routing Table Lookup Complete', 'success');
+  });
+}
+
+// Module 4: DHCP DORA Animation
+function initDORAAnimation() {
+  const btn = document.getElementById('btn-animate-dora');
+  const steps = ['dora-1', 'dora-2', 'dora-3', 'dora-4'];
+
+  btn.addEventListener('click', () => {
+    steps.forEach(s => document.getElementById(s).classList.remove('active'));
+    let i = 0;
+    btn.disabled = true;
+
+    const interval = setInterval(() => {
+      if (i > 0) document.getElementById(steps[i - 1]).classList.remove('active');
+      if (i < steps.length) {
+        document.getElementById(steps[i]).classList.add('active');
+        i++;
+      } else {
+        clearInterval(interval);
+        btn.disabled = false;
+        showToast('DHCP DORA 4-way handshake completed!', 'success');
+      }
+    }, 900);
+  });
+}
+
+// Module 5: ACL Tester
+function initACLTester() {
+  const btn = document.getElementById('btn-test-acl');
+  const srcInput = document.getElementById('acl-src-ip');
+  const portSelect = document.getElementById('acl-dst-port');
+  const banner = document.getElementById('acl-eval-result');
+
+  btn.addEventListener('click', () => {
+    const src = srcInput.value.trim();
+    const port = portSelect.value;
+    banner.style.display = 'block';
+
+    if (src.startsWith('192.168.1.') && (port === '80' || port === '443')) {
+      banner.className = 'acl-result-banner permit';
+      banner.innerHTML = `<i class="fa-solid fa-circle-check"></i> <strong>PERMITTED</strong> (Matched Rule 10/20: Web Traffic from 192.168.1.0/24 allowed)`;
+      showToast('Packet Permitted', 'success');
+    } else if (port === '22') {
+      banner.className = 'acl-result-banner deny';
+      banner.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> <strong>DENIED / DROPPED</strong> (Matched Rule 30: SSH is explicitly blocked)`;
+      showToast('Packet Denied', 'error');
+    } else {
+      banner.className = 'acl-result-banner permit';
+      banner.innerHTML = `<i class="fa-solid fa-circle-check"></i> <strong>PERMITTED</strong> (Matched Rule 40: permit ip any any)`;
+    }
+  });
+}
+
+// Module 6: REST API Inspector
+function initAPIInspector() {
+  const btn = document.getElementById('btn-fetch-mock-api');
+  const pre = document.getElementById('api-json-output');
+
+  btn.addEventListener('click', () => {
+    pre.innerText = 'Connecting to Cisco DNA Center Controller...';
+    setTimeout(() => {
+      pre.innerText = JSON.stringify({
+        response: [
+          {
+            hostname: "SW-CORE-01",
+            platformId: "C9300-48P",
+            softwareVersion: "17.06.01",
+            managementIpAddress: "192.168.1.2",
+            reachabilityStatus: "Reachable",
+            overallHealth: 99,
+            interfaces: ["GigabitEthernet1/0/1", "TenGigabitEthernet1/1/1"],
+            lastSyncTime: new Date().toISOString()
+          }
+        ],
+        version: "1.0"
+      }, null, 2);
+      showToast('Received REST API JSON Response (HTTP 200)', 'success');
+    }, 600);
+  });
+}
+
+// Search Filter
+function initSearchFilter() {
+  const searchInput = document.getElementById('topic-search');
+  searchInput.addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase().trim();
+    if (!q) return;
+
+    const sections = document.querySelectorAll('.section-card');
+    sections.forEach(sec => {
+      if (sec.innerText.toLowerCase().includes(q)) {
+        sec.style.display = 'block';
+      }
+    });
+  });
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const q = searchInput.value.toLowerCase().trim();
+      const sections = document.querySelectorAll('.section-card');
+      for (const sec of sections) {
+        if (sec.innerText.toLowerCase().includes(q)) {
+          sec.scrollIntoView({ behavior: 'smooth' });
+          showToast(`Jumped to: ${sec.querySelector('h2').innerText}`, 'info');
+          break;
+        }
+      }
+    }
+  });
+}
+
+// Cisco IOS CLI Simulator
 function initTerminalSimulator() {
   const input = document.getElementById('cli-input');
   const output = document.getElementById('cli-output');
   const promptEl = document.getElementById('cli-prompt');
   const clearBtn = document.getElementById('btn-clear-cli');
 
-  let mode = 'user'; // 'user', 'priv', 'config', 'config-vlan'
+  let mode = 'user';
   let hostname = 'Switch';
   let createdVlans = { 1: 'default' };
 
@@ -272,7 +428,6 @@ function initTerminalSimulator() {
       printLine(`${promptEl.innerText} ${rawCmd}`, 'cli-cmd-echo');
       const cmd = rawCmd.toLowerCase();
 
-      // Help
       if (cmd === 'help' || cmd === '?') {
         printLine('Available Simulator Commands:');
         printLine('  enable                    - Enter privileged EXEC mode');
@@ -290,7 +445,6 @@ function initTerminalSimulator() {
         return;
       }
 
-      // Mode Transitions
       if (cmd === 'enable' || cmd === 'en') {
         mode = 'priv';
         updatePrompt();
@@ -320,7 +474,6 @@ function initTerminalSimulator() {
         return;
       }
 
-      // Commands in Config Mode
       if (mode === 'config' || mode === 'config-vlan') {
         if (cmd.startsWith('hostname ')) {
           hostname = rawCmd.split(' ')[1].trim();
@@ -343,7 +496,6 @@ function initTerminalSimulator() {
         }
       }
 
-      // Show Commands
       if (cmd === 'show ip int brief' || cmd === 'sh ip int br' || cmd === 'do show ip int brief') {
         printLine('Interface              IP-Address      OK? Method Status                Protocol');
         printLine('FastEthernet0/1        unassigned      YES unset  up                    up');
@@ -380,8 +532,7 @@ function initTerminalSimulator() {
 
       if (cmd.startsWith('ping ')) {
         const dest = rawCmd.split(' ')[1];
-        printLine(`Type escape sequence to abort.`);
-        printLine(`Sending 5, 100-byte ICMP Echos to ${dest}, timeout is 2 seconds:`);
+        printLine(`Sending 5, 100-byte ICMP Echos to ${dest}:`);
         printLine('!!!!!', 'cli-success');
         printLine('Success rate is 100 percent (5/5), round-trip min/avg/max = 1/2/4 ms');
         return;
@@ -392,7 +543,7 @@ function initTerminalSimulator() {
   });
 }
 
-// CCNA Quiz Engine
+// 5-Question CCNA Practice Quiz Engine
 const QUIZ_QUESTIONS = [
   {
     q: "Which OSI model layer is responsible for translating data formats, character encoding, and SSL/TLS encryption?",
@@ -414,7 +565,7 @@ const QUIZ_QUESTIONS = [
       "/32 (255.255.255.255)"
     ],
     correct: 2,
-    explanation: "A /30 prefix provides 4 total IPs (2^2): 1 Network ID, 2 Usable Host IPs, and 1 Broadcast ID."
+    explanation: "A /30 prefix provides 4 total IPs: 1 Network ID, 2 Usable Host IPs, and 1 Broadcast ID."
   },
   {
     q: "What is the default Administrative Distance (AD) of an OSPF internal routing protocol route in Cisco IOS?",
@@ -426,6 +577,28 @@ const QUIZ_QUESTIONS = [
     ],
     correct: 1,
     explanation: "The default Administrative Distance of OSPF is 110. (Connected=0, Static=1, EIGRP=90, OSPF=110, RIP=120)."
+  },
+  {
+    q: "In DHCP configuration, what are the four sequential messages exchanged between the client and the DHCP server?",
+    options: [
+      "Hello, Offer, Accept, Done",
+      "Discover, Offer, Request, Acknowledgment (DORA)",
+      "Syn, Syn-Ack, Ack, Fin",
+      "Query, Response, Lease, Confirm"
+    ],
+    correct: 1,
+    explanation: "DHCP follows the DORA sequence: Discover (broadcast), Offer (unicast/broadcast), Request (broadcast), Acknowledge (unicast/broadcast)."
+  },
+  {
+    q: "Which HTTP method is typically used in Cisco REST APIs to retrieve device configuration without modifying state?",
+    options: [
+      "POST",
+      "PUT",
+      "GET",
+      "DELETE"
+    ],
+    correct: 2,
+    explanation: "GET requests are read-only and idempotent, used in REST APIs to retrieve resources and system state."
   }
 ];
 

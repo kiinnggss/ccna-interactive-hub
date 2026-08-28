@@ -1,28 +1,104 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { spawn, exec } = require('child_process');
+const { exec } = require('child_process');
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
-// Known paths for Cisco Packet Tracer
-const PACKET_TRACER_PATHS = [
-  'C:\\Program Files\\Cisco Packet Tracer 9.0.1\\bin\\PacketTracer.exe',
-  'C:\\Program Files\\Cisco Packet Tracer 8.2.2\\bin\\PacketTracer.exe',
-  'C:\\Program Files\\Cisco Packet Tracer 8.2.1\\bin\\PacketTracer.exe',
-  'C:\\Program Files\\Cisco Packet Tracer 8.2.0\\bin\\PacketTracer.exe',
-  'C:\\Program Files (x86)\\Cisco Packet Tracer 8.2.0\\bin\\PacketTracer.exe',
-  'C:\\Program Files\\Cisco Packet Tracer 8.1.1\\bin\\PacketTracer.exe'
-];
-
+/**
+ * Universal Dynamic Discovery Engine for Cisco Packet Tracer
+ * Priority 1: Exact Start Menu Shortcut specified by user
+ * Priority 2: Program Files and Dynamic Wildcard Version Scans
+ */
 function findPacketTracer() {
-  for (const p of PACKET_TRACER_PATHS) {
-    if (fs.existsSync(p)) {
-      return p;
+  const isWin = process.platform === 'win32';
+
+  if (isWin) {
+    // 1. Specified Start Menu Shortcut Path
+    const userLnk = 'C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Cisco Packet Tracer\\Cisco Packet Tracer.lnk';
+    if (fs.existsSync(userLnk)) return { type: 'lnk', path: userLnk, binDir: 'C:\\Program Files\\Cisco Packet Tracer 9.0.1\\bin' };
+
+    // 2. Direct binary in 9.0.1 / 8.x / 7.x
+    const knownExes = [
+      'C:\\Program Files\\Cisco Packet Tracer 9.0.1\\bin\\PacketTracer.exe',
+      'C:\\Program Files\\Cisco Packet Tracer 9.0.0\\bin\\PacketTracer.exe',
+      'C:\\Program Files\\Cisco Packet Tracer 8.2.2\\bin\\PacketTracer.exe',
+      'C:\\Program Files\\Cisco Packet Tracer 8.2.1\\bin\\PacketTracer.exe',
+      'C:\\Program Files\\Cisco Packet Tracer 8.2.0\\bin\\PacketTracer.exe',
+      'C:\\Program Files (x86)\\Cisco Packet Tracer 8.2.0\\bin\\PacketTracer.exe',
+      'C:\\Program Files\\Cisco Packet Tracer 8.1.1\\bin\\PacketTracer.exe',
+      'C:\\Program Files\\Cisco Packet Tracer 8.0.0\\bin\\PacketTracer.exe'
+    ];
+
+    for (const exe of knownExes) {
+      if (fs.existsSync(exe)) {
+        return { type: 'exe', path: exe, binDir: path.dirname(exe) };
+      }
     }
+
+    // 3. Dynamic scan across Program Files directories
+    const roots = [
+      process.env['ProgramFiles'] || 'C:\\Program Files',
+      process.env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)',
+      process.env['LOCALAPPDATA'] ? path.join(process.env['LOCALAPPDATA'], 'Programs') : null
+    ].filter(Boolean);
+
+    for (const r of roots) {
+      if (fs.existsSync(r)) {
+        try {
+          const dirs = fs.readdirSync(r);
+          for (const d of dirs) {
+            if (/cisco\s*packet\s*tracer/i.test(d)) {
+              const testBin = path.join(r, d, 'bin', 'PacketTracer.exe');
+              if (fs.existsSync(testBin)) return { type: 'exe', path: testBin, binDir: path.dirname(testBin) };
+            }
+          }
+        } catch (e) {}
+      }
+    }
+  } else if (process.platform === 'darwin') {
+    const macPath = '/Applications/Cisco Packet Tracer.app';
+    if (fs.existsSync(macPath)) return { type: 'app', path: macPath };
+  } else {
+    const linuxPath = '/usr/local/bin/packettracer';
+    if (fs.existsSync(linuxPath)) return { type: 'bin', path: linuxPath };
   }
+
   return null;
+}
+
+/**
+ * Universal Native Launcher with Working Directory Configuration
+ */
+function launchPacketTracer(ptInfo, callback) {
+  if (process.platform === 'win32') {
+    let cmd;
+    if (ptInfo.type === 'lnk') {
+      // Launch shortcut via explorer or PowerShell Start-Process
+      cmd = `powershell -NoProfile -Command "Start-Process -FilePath '${ptInfo.path}'"`;
+    } else {
+      // Direct executable with working directory set to bin folder
+      const escapedPath = ptInfo.path.replace(/'/g, "''");
+      const escapedDir = ptInfo.binDir.replace(/'/g, "''");
+      cmd = `powershell -NoProfile -Command "Start-Process -FilePath '${escapedPath}' -WorkingDirectory '${escapedDir}'"`;
+    }
+
+    exec(cmd, (err) => {
+      if (err) {
+        // Fallback: Use explorer.exe to launch shortcut
+        exec(`explorer.exe "${ptInfo.path}"`, (expErr) => {
+          callback(expErr);
+        });
+      } else {
+        callback(null);
+      }
+    });
+  } else if (process.platform === 'darwin') {
+    exec(`open "${ptInfo.path}"`, callback);
+  } else {
+    exec(`"${ptInfo.path}" &`, callback);
+  }
 }
 
 const MIME_TYPES = {
@@ -30,6 +106,7 @@ const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json',
+  '.pdf': 'application/pdf',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
@@ -37,7 +114,6 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  // Enable CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -49,63 +125,49 @@ const server = http.createServer((req, res) => {
   }
 
   const parsedUrl = new URL(req.url, `http://${req.headers.host}`);
-  const pathname = parsedUrl.pathname;
+  const pathname = decodeURIComponent(parsedUrl.pathname);
 
-  // API Endpoint: Launch Cisco Packet Tracer
+  // API: Launch Cisco Packet Tracer
   if (pathname === '/api/launch-packet-tracer' && req.method === 'POST') {
-    const ptPath = findPacketTracer();
-    if (!ptPath) {
-      // Try generic search or fallback
-      exec('where PacketTracer.exe', (err, stdout) => {
-        const found = stdout ? stdout.split('\r\n')[0].trim() : null;
-        if (found && fs.existsSync(found)) {
-          spawn(found, [], { detached: true, stdio: 'ignore' }).unref();
-          res.writeHead(200, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: true, message: 'Cisco Packet Tracer launched!', path: found }));
-        } else {
-          res.writeHead(404, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({
-            success: false,
-            message: 'PacketTracer.exe not found automatically. Please check your installation path.'
-          }));
-        }
-      });
+    const ptInfo = findPacketTracer();
+    if (!ptInfo) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        success: false,
+        message: 'Cisco Packet Tracer was not found on your system.'
+      }));
       return;
     }
 
-    try {
-      const child = spawn(ptPath, [], {
-        detached: true,
-        stdio: 'ignore'
-      });
-      child.unref();
-
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({
-        success: true,
-        message: 'Cisco Packet Tracer launched successfully!',
-        path: ptPath
-      }));
-    } catch (e) {
-      res.writeHead(500, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ success: false, error: e.message }));
-    }
+    launchPacketTracer(ptInfo, (err) => {
+      if (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: err.message }));
+      } else {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          message: 'Cisco Packet Tracer launched successfully!',
+          path: ptInfo.path
+        }));
+      }
+    });
     return;
   }
 
-  // API Endpoint: Status / Config
+  // API: Status
   if (pathname === '/api/status' && req.method === 'GET') {
-    const ptPath = findPacketTracer();
+    const ptInfo = findPacketTracer();
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({
       status: 'online',
-      packetTracerFound: !!ptPath,
-      packetTracerPath: ptPath
+      packetTracerFound: !!ptInfo,
+      packetTracerPath: ptInfo ? ptInfo.path : null
     }));
     return;
   }
 
-  // Static File Serving
+  // Static Files
   let filePath = path.join(PUBLIC_DIR, pathname === '/' ? 'index.html' : pathname);
   
   fs.stat(filePath, (err, stats) => {
@@ -115,6 +177,10 @@ const server = http.createServer((req, res) => {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+
+    if (ext === '.pdf') {
+      res.setHeader('Content-Disposition', 'inline; filename="CCNA_Novice_to_Pro_Study_Guide.pdf"');
+    }
 
     fs.readFile(filePath, (readErr, content) => {
       if (readErr) {
@@ -129,9 +195,10 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
+  const pt = findPacketTracer();
   console.log(`====================================================`);
   console.log(`🚀 CCNA Interactive Hub is running!`);
-  console.log(`🔗 Local URL: http://localhost:${PORT}`);
-  console.log(`🛠️ Packet Tracer Auto-Detection: ${findPacketTracer() ? 'FOUND (' + findPacketTracer() + ')' : 'NOT DETECTED'}`);
+  console.log(`🔗 Local URL: http://localhost:3000`);
+  console.log(`🛠️ Detected Packet Tracer: ${pt ? pt.path : 'Not Detected'}`);
   console.log(`====================================================`);
 });
